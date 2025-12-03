@@ -1,0 +1,22 @@
+﻿@using MVC_CV_Proje.Models.Entity
+@model List<TblHobiler>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<br />
+<h4 style="text-align:center;font-family:'Lucida Sans Unicode'">Hobilerim</h4>
+<br />
+<form method="post">
+    @foreach (var x in Model)
+    {
+        <label>Açıklama 1</label>
+        <textarea rows="7" class="form-control" name="Aciklama1">@x.Aciklama1</textarea>
+        <br />
+        <label>Açıklama 2</label>
+        <textarea rows="7" class="form-control" name="Aciklama2">@x.Aciklama2</textarea>
+    }
+    <br />
+    <button class="btn btn-dark">Güncelle</button>
+</form>

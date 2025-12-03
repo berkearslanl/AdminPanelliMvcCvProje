@@ -1,0 +1,50 @@
+﻿@using MVC_CV_Proje.Models.Entity
+@model List<TblEgitimler>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<br />
+<h4 style="text-align:center;font-family:'Lucida Sans Unicode'">Eğitim Listesi</h4>
+<br />
+
+<table class="table table-bordered">
+    <tr>
+        <th>ID</th>
+        <th>KURUM ADI</th>
+        <th>FAKÜLTE</th>
+        <th>BÖLÜM</th>
+        <th>GENEL NOT ORTALAMASI</th>
+        <th>TARİH</th>
+        <th>Sil</th>
+        <th>Düzenle</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td> @x.ID </td>
+            <td> @x.Baslik </td>
+            <td> @x.AltBaslik1 </td>
+            <td> @x.AltBaslik2 </td>
+            <td> @x.GNO </td>
+            <td> @x.Tarih </td>
+            <td>
+                <a class="btn btn-info btn-sm" href="~/Egitim/EgitimDuzenle/@x.ID">
+                    <i class="fas fa-pencil-alt">
+                    </i>
+                    Düzenle
+                </a>
+            </td>
+            <td>
+                <a class="btn btn-danger btn-sm" href="~/Egitim/EgitimSil/@x.ID">
+                    <i class="fas fa-trash">
+                    </i>
+                    Sil
+                </a>
+            </td>
+        </tr>
+    }
+</table>
+<a href="/Egitim/EgitimEkle" class="btn btn-dark">Yeni Eğitim Bilgisi Ekle</a>

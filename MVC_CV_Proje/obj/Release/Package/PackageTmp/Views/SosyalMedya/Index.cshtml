@@ -1,0 +1,104 @@
+﻿@using MVC_CV_Proje.Models.Entity
+@model List<TblSosyalMedya>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@{ string durum = "";}
+@{ string renk = "";}
+
+
+<br />
+<h4 style="text-align:center;font-family:'Lucida Sans Unicode'">Sosyal Medya Listesi</h4>
+<br />
+
+
+<!DOCTYPE html>
+<html>
+<body class="hold-transition sidebar-mini">
+    <div>
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <button class="btn btn-dark" data-toggle="modal" data-target="#modal1">Yeni Sosyal Medya Hesabı Ekle</button>
+                                <br /><br />
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 10px">#</th>
+                                            <th>SOSYAL MEDYA</th>
+                                            <th>DURUM</th>
+                                            <th>DÜZENLE</th>
+                                            <th>KALDIR</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var x in Model)
+                                        {
+                                            if (x.Durum == true)
+                                            {
+                                                durum = "Aktif";
+                                            }
+                                            if(x.Durum==false)
+                                            {
+                                                durum = "Pasif";
+                                                renk = "crimson";
+                                            }
+                                            <tr>
+                                                <td>@x.ID</td>
+                                                <td>@x.Ad</td>
+                                                <td style="color:@renk">@durum</td>
+                                                <td>
+                                                    <a class="btn btn-info btn-sm" href="~/SosyalMedya/SosyalGetir/@x.ID">
+                                                        <i class="fas fa-pencil-alt"></i>Düzenle
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    <a class="btn btn-danger btn-sm" href="~/SosyalMedya/Sil/@x.ID">
+                                                        <i class="fas fa-trash">
+                                                        </i>
+                                                        Kaldır
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="modal" id="modal1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 class="modal-title">Yeni Sosyal Medya Ekleme Paneli</h3>
+                    </div>
+                    <form method="post" action="/SosyalMedya/Ekle">
+                        <div class="modal-body">
+                            <label>Sosyal Medya</label>
+                            <input type="text" name="Ad" class="form-control" />
+                            <br />
+                            <label>Sosyal Medya Linki</label>
+                            <input type="text" name="Link" class="form-control" />
+                            <br />
+                            <label>İkon Verisi</label>
+                            <input type="text" name="ikon" class="form-control" />
+                            <br />
+                            <button class="btn btn-dark btn-block">Kaydet</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

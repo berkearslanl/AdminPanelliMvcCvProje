@@ -1,0 +1,56 @@
+﻿@using MVC_CV_Proje.Models.Entity
+@model List<TblYetenekler>
+@{ string labelrenk = "";}
+<div class="resume-section-content">
+    <h2 class="mb-5">Yeteneklerim</h2>
+
+    <div class="subheading mb-3">Programlama Dilleri & Araçlar</div>
+    <ul class="list-inline dev-icons">
+        <li class="list-inline-item"><i class="fab fa-html5"></i></li>
+        <li class="list-inline-item"><i class="fab fa-css3-alt"></i></li>
+        <li class="list-inline-item"><i class="devicon-bootstrap-plain"></i></li>
+        <li class="list-inline-item"><i class="fab fa-js-square"></i></li>
+        <li class="list-inline-item"><i class="devicon-c-original"></i></li>
+        <li class="list-inline-item"><i class="devicon-cplusplus-plain"></i></li>
+        <li class="list-inline-item"><i class="devicon-python-plain"></i></li>
+        <li class="list-inline-item"><i class="devicon-csharp-plain-wordmark"></i></li>
+        <li class="list-inline-item"><i class="devicon-dotnetcore-plain"></i></li>
+        <li class="list-inline-item"><i class="devicon-azuresqldatabase-plain"></i></li>
+        <li class="list-inline-item"><i class="devicon-microsoftsqlserver-plain"></i></li>
+        <li class="list-inline-item"><i class="devicon-postgresql-plain"></i></li>
+        <li class="list-inline-item"><i class="devicon-mongodb-plain"></i></li>
+        <li class="list-inline-item"><i class="devicon-vscode-plain"></i></li>
+        <li class="list-inline-item"><i class="devicon-behance-plain"></i></li>
+        <li class="list-inline-item"><i class="devicon-notion-plain"></i></li>
+    </ul>
+    <div class="subheading mb-3">Becerilerim</div>
+    <ul class="fa-ul mb-0">
+        @foreach (var x in Model)
+        {
+            if (x.Derece >= 0 && x.Derece <= 50)
+            {
+                labelrenk = "badge bg-danger";
+            }
+            if (x.Derece >= 51 && x.Derece <= 70)
+            {
+                labelrenk = "badge bg-warning";
+            }
+            if (x.Derece >= 71 && x.Derece <= 84)
+            {
+                labelrenk = "badge bg-primary";
+            }
+            if (x.Derece >= 85 && x.Derece <= 100)
+            {
+                labelrenk = "badge bg-success";
+            }
+
+
+            <li>
+                <span class="fa-li"><i class="fas fa-check"></i></span>
+                @x.Yetenek - <span class="@labelrenk" style="color:white">@x.Derece%</span>
+            </li>
+
+        }
+    </ul>
+
+</div>
